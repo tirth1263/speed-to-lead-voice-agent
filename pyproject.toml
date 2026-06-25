@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speed-to-lead-voice-agent"
+version = "0.1.0"
+description = "A LiveKit voice agent that calls leads instantly, routes intent, qualifies requests, and logs to a mock CRM."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Tirth Rank" }]
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "python-dotenv>=1.0.1",
+  "pydantic>=2.7.0",
+  "livekit>=1.0.0",
+  "livekit-agents>=1.2.0",
+  "livekit-plugins-cartesia>=1.2.0",
+  "livekit-plugins-deepgram>=1.2.0",
+  "livekit-plugins-openai>=1.2.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.8.0"
+]
+
+[tool.setuptools]
+py-modules = ["agent", "crm", "dispatch", "schemas"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

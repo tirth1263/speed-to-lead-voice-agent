@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    command: uvicorn dispatch:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./leads.json:/app/leads.json
+
+  agent:
+    build: .
+    env_file: .env
+    command: python agent.py dev
+    volumes:
+      - ./leads.json:/app/leads.json
