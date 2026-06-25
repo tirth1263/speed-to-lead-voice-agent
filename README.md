@@ -4,7 +4,7 @@ A production-shaped voice AI demo that calls a lead the moment they submit a for
 
 This project recreates the Vapi-style "Squad" handoff pattern with **LiveKit Agents**, **Deepgram STT**, **Nebius Token Factory / Nebius AI Studio LLM inference**, **Cartesia TTS**, and a **FastAPI** webhook. It also includes a polished deployable website for submitting leads and opening the generated LiveKit room in the Agents Playground.
 
-> Published website: coming after deployment
+> Published website: [https://tirth1263.github.io/speed-to-lead-voice-agent/](https://tirth1263.github.io/speed-to-lead-voice-agent/)
 
 ## What It Does
 
@@ -94,6 +94,12 @@ npm run dev
 ```
 
 Set `NEXT_PUBLIC_API_BASE_URL` to your deployed FastAPI service URL. The published website remains frontend-only and can target any backend environment you deploy.
+
+For GitHub Pages export:
+
+```bash
+npm run build:pages
+```
 
 ## Real Phone Calls
 

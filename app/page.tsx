@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { FormEvent, useMemo, useState } from "react";
 import {
   AlertTriangle,
@@ -51,6 +50,7 @@ const stages = [
   { label: "Route", value: "Quote, Schedule, Emergency", Icon: CalendarClock },
   { label: "CRM", value: "leads.json", Icon: DatabaseZap }
 ];
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 function endpointFrom(baseUrl: string) {
   const trimmed = baseUrl.trim().replace(/\/$/, "");
@@ -143,12 +143,11 @@ export default function Home() {
             <span>CRM logging</span>
           </div>
         </div>
-        <Image
-          src="/voice-agent-ops.png"
+        <img
+          src={`${basePath}/voice-agent-ops.png`}
           width={960}
           height={540}
           alt="Operational visual of a phone waveform routed into quote, schedule, emergency, and CRM lanes"
-          priority
           className="ops-visual"
         />
       </section>
